@@ -1,5 +1,5 @@
 name: quirinux
-description: Quirinux Animation Distro (only for Devuan Daedalus and Debian Bookworm)
+description: Quirinux Animation Distro (Devuan Daedalus/Excalibur y Debian Bookworm/Trixie)
 author: charliemartinez
 release: 2.5
 branding: quirinux
@@ -7,6 +7,8 @@ branding: quirinux
 distributions:
   - daedalus
   - bookworm
+  - excalibur
+  - trixie
 
 sequence:
   repositories:
@@ -21,7 +23,7 @@ sequence:
       - update-alternatives --install /usr/bin/pager pager /bin/cat 200 || true
       - rm -f /usr/share/keyrings/quirinux.gpg
       - curl -fsSL https://repo.quirinux.org/gpg/quirinux.asc | gpg --dearmor -o /usr/share/keyrings/quirinux.gpg
-      - echo "deb [arch=amd64 signed-by=/usr/share/keyrings/quirinux.gpg] https://repo.quirinux.org/ quirinux2 main" | tee /etc/apt/sources.list.d/quirinux.list > /dev/null
+      - ../../scripts/config_repo_quirinux.sh
       - curl -fsSL https://repo.quirinux.org/gpg/quirinux.asc | gpg --dearmor -o /etc/apt/trusted.gpg.d/quirinux.gpg    
     update: true
     upgrade: true

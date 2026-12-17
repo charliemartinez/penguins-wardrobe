@@ -2,3 +2,4 @@ packages:
   - flatpak
   - flatpakconfig
   - software-properties-common
+  - quirinux-debinstall
